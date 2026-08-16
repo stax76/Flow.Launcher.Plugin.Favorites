@@ -84,6 +84,13 @@ namespace Flow.Launcher.Plugin.Favorites
                 {
                     info.FileName = match.Groups["file"].Value;
                     info.Arguments = match.Groups["args"].Value;
+
+                    //make sure we always open the favorites.conf file in the correct location, event across upgrades
+                    if (!string.IsNullOrEmpty(info.FileName) && info.FileName.Equals("favorites.conf", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        info.FileName = Favorites.DataDirectory + @"Settings\Favorites.conf";
+                        info.Arguments = "";
+                    }
                 }
             }
             
